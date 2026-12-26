@@ -2,6 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Computers open the 3D office. Phones and tablets, links with a #section, and
+         addresses with ?portfolio stay on this page. The office sends devices that
+         cannot open it back here with ?portfolio. -->
+    <script>
+      if (
+        location.pathname.replace(/index\.html$/, "") === "%BASE_URL%" &&
+        !location.hash &&
+        !new URLSearchParams(location.search).has("portfolio") &&
+        !(
+          /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+          matchMedia("(pointer: coarse)").matches ||
+          Math.min(screen.width, screen.height) < 500
+        )
+      )
+        location.replace("%BASE_URL%office/");
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Yassine Ben Sassi — Software Engineer, AI &amp; Data Systems</title>
     <meta

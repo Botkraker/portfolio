@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if (location.protocol !== "file:" && (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || matchMedia("(pointer: coarse)").matches || Math.min(screen.width, screen.height) < 500)) location.replace("../");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wanted: Yassine Ben Sassi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F3EAD6'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23A3150F' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="description" content="Software Engineer building AI and data systems, heading toward Data Science.">
+<meta name="theme-color" content="#2a1a10">
+<meta property="og:image" content="https://botkraker.github.io/portfolio/office/preview.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website"><meta property="og:title" content="Wanted: Yassine Ben Sassi"><meta property="og:description" content="Software Engineer building AI and data systems, heading toward Data Science.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=Holtwood+One+SC&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="office.css">
+</head>
+<body data-mode="load">
+<div id="room"></div>
+
+<nav class="tabs" aria-label="Places">
+  <button type="button" data-go="desk">Record</button><button type="button" data-go="board">Board</button><button type="button" data-go="trail">Trail</button><button type="button" data-go="catch">Catch the suspect</button>
+  <span class="gap"></span>
+  <a id="mail">Email</a><a id="cv" hidden target="_blank" rel="noopener">Résumé</a><a id="git" target="_blank" rel="noopener">GitHub</a><button type="button" id="motion">Motion on</button>
+</nav>
+
+<div class="foot">
+  <p id="hint"></p>
+  <div id="boardTools" class="tools" hidden><button type="button" class="btn" id="in" aria-label="Zoom in">+</button><button type="button" class="btn" id="out" aria-label="Zoom out">&minus;</button><button type="button" class="btn" data-go="board">Whole board</button><button type="button" class="btn" data-go="desk">Back to the desk</button></div>
+  <div id="readTools" class="tools" hidden><button type="button" class="btn" id="putBack">Put it back</button></div>
+</div>
+<div id="askMotion" hidden><p>Animations are off on this computer, so the camera jumps between places.</p><button type="button" class="btn main" id="moveOn">Turn on camera moves</button></div>
+<div id="things" role="group" aria-label="Everything in the office"></div>
+<p id="label" class="sr" aria-live="polite"></p><div id="say" class="sr" aria-live="polite"></div>
+
+<form id="warrant" hidden autocomplete="on">
+  <input id="who" aria-label="Captured by (your name)" autocomplete="name" maxlength="80"><input id="firm" aria-label="Company" autocomplete="organization" maxlength="80"><textarea id="why" aria-label="Reason for the arrest (your message)" maxlength="2000"></textarea>
+  <input id="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div id="seal"><button class="btn main" id="arrest">Catch the suspect</button><p id="status" role="status"></p></div>
+</form>
+
+<dialog id="case" aria-labelledby="caseName">
+  <div class="folder">
+    <header><h1 id="caseName"></h1><button type="button" class="btn" id="closeCase">Close the file</button></header>
+    <div class="story"><div id="stack"></div><div class="tools"><button type="button" class="btn" id="over">Put it back</button><button type="button" class="btn" id="under">Lift this sheet</button><span id="count" aria-live="polite"></span></div></div>
+    <div id="bench"></div>
+  </div>
+</dialog>
+
+<div id="load"><p id="loadText">Opening the office</p></div>
+<noscript><style>#load,.tabs,.foot{display:none}</style><p style="background:#F3EAD6;padding:2em;font:18px Georgia,serif">Yassine Ben Sassi, Software Engineer. This office needs JavaScript. Write to <a href="mailto:yassine.bensassi@fsb.ucar.tn">yassine.bensassi@fsb.ucar.tn</a> or see <a href="https://github.com/Botkraker">GitHub</a>.</p></noscript>
+
+<script>
+/* if the office cannot open, go to the usual portfolio, or without one say so and leave a way to get in touch */
+window.noOffice = why => { const c = window.OFFICE_CONFIG; if (c && c.portfolio) return location.replace(c.portfolio + '?portfolio'); document.getElementById('loadText').innerHTML = why + ' Write to <a href="mailto:yassine.bensassi@fsb.ucar.tn">yassine.bensassi@fsb.ucar.tn</a> or see <a href="https://github.com/Botkraker">GitHub</a>.'; };
+window.onerror = (m, src) => { if (document.body.dataset.mode === 'load' && (!src || src.startsWith(new URL('.', location.href).href))) noOffice('The office could not open.'); };
+/* sendTo: address of the server that receives warrants (see server/README.md). Empty means the visitor's mail app opens.
+   resume: address of the CV PDF. Empty hides the Résumé tab.
+   portfolio: address of the usual portfolio, for phones and devices without 3D. Empty means there is none. */
+window.OFFICE_CONFIG = { sendTo: '', resume: '../assets/Yassine_Ben_Sassi_CV.pdf', portfolio: '../', films: '../assets/projects/' };
+/* fonts are printed on the papers, so they are asked for right away */
+window.FONTS = Promise.all(['400 60px "Holtwood One SC"', '400 30px "Libre Caslon Text"', '700 30px "Libre Caslon Text"', '400 30px "Courier Prime"', '700 30px "Courier Prime"', '700 60px "Caveat"'].map(f => document.fonts.load(f, 'WantedÉé')));
+</script>
+<script defer src="data.js" onerror="window.onerror()"></script>
+<script defer src="demos/facts.js"></script>
+<script defer src="surfaces.js"></script>
+<script defer src="scans.js"></script>
+<script defer src="office.js" onerror="window.onerror()"></script>
+</body>
+</html>
