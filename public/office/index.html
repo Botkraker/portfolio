@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=Holtwood+One+SC&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="office.css">
+<script src="portal.js" data-side="office" data-to="../?portfolio" data-label="Classic portfolio" data-wait="Opening the office"></script>
 </head>
 <body data-mode="load">
 <div id="room"></div>
@@ -50,7 +51,7 @@
 
 <script>
 /* if the office cannot open, go to the usual portfolio, or without one say so and leave a way to get in touch */
-window.noOffice = why => { const c = window.OFFICE_CONFIG; if (c && c.portfolio) return location.replace(c.portfolio + '?portfolio'); document.getElementById('loadText').innerHTML = why + ' Write to <a href="mailto:yassine.bensassi@fsb.ucar.tn">yassine.bensassi@fsb.ucar.tn</a> or see <a href="https://github.com/Botkraker">GitHub</a>.'; };
+window.noOffice = why => { const c = window.OFFICE_CONFIG; if (c && c.portfolio) return location.replace(c.portfolio + '?portfolio=no3d'); document.getElementById('loadText').innerHTML = why + ' Write to <a href="mailto:yassine.bensassi@fsb.ucar.tn">yassine.bensassi@fsb.ucar.tn</a> or see <a href="https://github.com/Botkraker">GitHub</a>.'; };
 window.onerror = (m, src) => { if (document.body.dataset.mode === 'load' && (!src || src.startsWith(new URL('.', location.href).href))) noOffice('The office could not open.'); };
 /* sendTo: address of the server that receives warrants (see server/README.md). Empty means the visitor's mail app opens.
    resume: address of the CV PDF. Empty hides the Résumé tab.
