@@ -10,7 +10,7 @@ import { useReducedMotion } from "../lib/motion";
  * type on the other, sides swapping every entry.
  *
  * Two entries in the data are incomplete by design — Fridguard has no repo
- * link and the MLOps pipeline has no capture — so both the link and the whole
+ * link and RoadScan has no capture — so both the link and the whole
  * media column are conditional. With no video the text column widens instead
  * of leaving half the spread empty.
  */

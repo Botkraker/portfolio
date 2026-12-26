@@ -6,7 +6,7 @@ import { accentOf } from "../lib/tracks";
 import { commitLedger, contributionCalendar as cal } from "../content";
 
 const DAY = 86400000;
-const B36 = "0123456789abcdefghijklmnopqrstuvwxyz";
+const DIGITS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 /** Cell (row, col) is `col` weeks and `row` days after the calendar's start. */
 const cellDate = (start, row, col) =>
@@ -122,7 +122,7 @@ function Heatmap() {
                 return <span key={`${r}-${c}`} className="h-[11px] w-[11px]" />;
               }
               const level = Number(lvl);
-              const count = B36.indexOf(cal.counts[r][c]);
+              const count = DIGITS.indexOf(cal.counts[r][c]);
               return (
                 <span
                   key={`${r}-${c}`}

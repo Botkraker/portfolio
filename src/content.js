@@ -84,12 +84,12 @@ export const experience = [
 
 export const now = [
   {
-    title: "Tunindex Sentiment Pipeline",
+    title: "Tunindex News",
     status: "In progress",
     blurb:
-      "Testing whether French-language news sentiment improves next-session prediction of the Tunisian index (BVMT) beyond a price-only baseline, adapting Ibrahim, Khan & Kaplan (2025) to a frontier market. Nine scrapers feed 41,597 curated headlines through relevance filtering, near-duplicate removal and trading-calendar alignment, versioned with DVC. Both hypotheses are pre-registered and neither has been tested yet — no sentiment or forecasting result is claimed. Zero budget, running entirely locally.",
+      "Do French news titles predict Tunisian stocks? A rule written down before the test called the next move right on 79 of 112 moves (70.5%) in 2023 to 2026. It read about 46,000 headlines. For the index itself, the news added little or nothing. The project runs on zero budget and entirely on local hardware.",
     link: "https://github.com/Botkraker/MarketPrediction",
-    tags: ["NLP", "Web Scraping", "DVC", "Walk-forward Validation"],
+    tags: ["NLP", "CamemBERT", "Web Scraping", "DVC", "Pre-registered tests"],
     // Ornamental sparkline only — a shape, not a reading of the index.
     series: [28, 34, 31, 46, 42, 58, 54, 71, 66, 84],
   },
@@ -145,28 +145,15 @@ export const projects = [
     link: null,
   },
   {
-    id: "project-mlops",
-    track: "ml",
-    eyebrow: "MLOps",
-    title: "Computer Vision MLOps Pipeline",
-    blurb:
-      "A reproducible image-classification pipeline built around a ResNet18 backbone with k-fold cross-validation, wired into DVC stages so training and evaluation rerun only when their inputs actually change.",
-    detail:
-      "Hyperparameters live in params.yaml rather than in the code, data and model artefacts are version-tracked, and a GitHub Actions workflow runs on every push, so a result can be traced back to the exact data and configuration that produced it.",
-    video: null,
-    tags: ["PyTorch", "ResNet18", "DVC", "GitHub Actions", "MLOps"],
-    link: "https://github.com/Botkraker/classification-pytorch",
-  },
-  {
     id: "project-block-blast",
     track: "ml",
     eyebrow: "Reinforcement Learning",
     title: "Block Blast AI",
     subtitle: "An agent that teaches itself to play",
     blurb:
-      "A MaskablePPO agent trained on a custom Gymnasium environment for an 8×8 block puzzle. Nobody tells it how to play: it plays millions of games and works out a strategy from the score alone.",
+      "A MaskablePPO agent trained on a custom Gymnasium environment for an 8×8 block puzzle. It is paid for keeping the board open, not for points.",
     detail:
-      "Every agent is scored on the same 1,000 held-out games with fixed seeds, reported with 95% confidence intervals. The afterstate policy averages 1,299 points against the greedy baseline's 296 — 4.4× better, with the difference between them falling between +935 and +1,073 — and survives 40 rounds to greedy's 12. The simulator is pure Python and NumPy under 179 tests.",
+      "Every agent plays the same 1,000 held-out games with fixed seeds. The agent in the README averages 1,436.8 points against 295.7 for the greedy player, 4.9 times more, and survives 45.7 rounds against 12.0. The simulator is Python and NumPy under 190 tests.",
     video: asset("assets/projects/BlockBlast.mp4"),
     tags: ["PyTorch", "Reinforcement Learning", "MaskablePPO", "Gymnasium", "NumPy", "pytest"],
     link: "https://github.com/Botkraker/block-blast-AI",
@@ -176,11 +163,11 @@ export const projects = [
     track: "ml",
     eyebrow: "Computer Vision · Data Engineering",
     title: "RoadScan",
-    subtitle: "Damage detection from dashcam video — in progress",
+    subtitle: "Damage detection from dashcam video, in progress",
     blurb:
-      "A team project mapping road and sidewalk degradation for the Tunisian Ministère de l'Équipement. I own Work Package 1 (Données & Capture): the capture app, the annotated dataset, ground-truth measurements, the annotation guide, and on-device anonymisation.",
+      "Road damage detection from phone video, built alone: the recordings, the annotated dataset, the annotation guide and the models.",
     detail:
-      "Most of that work is reconciling six public sources into one leakage-safe dataset: 17,732 images mapped to three classes — pothole, crack, manhole — against a single class map that every conversion script reads, then split 70/15/15 by group so no video or near-duplicate lands on two sides at once and the test set measures genuinely unseen scenes. The first run reaches mAP@0.5 of 0.45 on dashcam validation but only 0.08 on my own street footage; closing that domain gap with self-labelled frames is the current work.",
+      "Five public sources are merged into one leakage-safe dataset: 17,732 images, three classes (pothole, crack, manhole), split 70/15/15 by group so no video or near-duplicate lands on two sides. The first run reaches mAP@0.5 of 0.45 on dashcam validation but 0.08 on my own street footage. A Tunisian segmentation set is the current work.",
     video: null,
     tags: ["YOLO", "Object Detection", "Dataset Curation", "Annotation", "DVC", "Privacy"],
     link: "https://github.com/Botkraker/RoadScanCV",
@@ -209,15 +196,54 @@ export const projects = [
 export const projectIndex = [
   // ---- ML & AI ----
   {
-    title: "Tunindex Sentiment Pipeline",
+    title: "Tunindex News",
     track: "ml",
     kind: "NLP · Finance",
     blurb:
-      "Nine scrapers feeding 41,597 curated French headlines through relevance filtering, near-duplicate removal and trading-calendar alignment, versioned with DVC, to test whether news sentiment beats a price-only baseline on the Tunisian index.",
-    tags: ["NLP", "Web Scraping", "DVC", "Walk-forward Validation"],
+      "Do French news titles predict Tunisian stocks? A rule written down before the test called the next move right on 79 of 112 moves (70.5%) in 2023 to 2026. It read about 46,000 headlines. For the index itself, the news added little or nothing.",
+    tags: ["NLP", "CamemBERT", "Web Scraping", "DVC", "Pre-registered tests"],
     link: "https://github.com/Botkraker/MarketPrediction",
     role: "Owner",
-    commits: 24,
+    commits: 87,
+    year: "2026",
+    lang: "Python",
+  },
+  {
+    title: "DroneVision",
+    track: "ml",
+    kind: "Computer Vision",
+    blurb:
+      "Team project that looks for sick citrus and date palm trees in Tunisia from drone and leaf images. The leaf model reaches a mean AUC of about 0.95 on four image collections it never saw.",
+    tags: ["DINOv2", "SAM 2.1", "ONNX", "PyTorch"],
+    link: null,
+    role: "Contributor",
+    commits: null,
+    year: "2026",
+    lang: "Python",
+  },
+  {
+    title: "YouTube video generator",
+    track: "ml",
+    kind: "AI, video",
+    blurb:
+      "A private project that makes narrated videos with AI.",
+    tags: ["AI", "Video"],
+    link: null,
+    role: "Owner",
+    commits: null,
+    year: "2026",
+    lang: "Python",
+  },
+  {
+    title: "Music filter",
+    track: "ml",
+    kind: "Audio",
+    blurb:
+      "A small network that removes the music from a video and keeps voices and sound effects, built to run live on a processor. In progress.",
+    tags: ["PyTorch", "Audio", "Streaming"],
+    link: null,
+    role: "Owner",
+    commits: null,
     year: "2026",
     lang: "Python",
   },
@@ -422,6 +448,19 @@ export const projectIndex = [
     lang: "JavaScript",
   },
   {
+    title: "Form Pilot",
+    track: "eng",
+    kind: "Browser extension",
+    blurb:
+      "Fills job forms with your own answers and never presses send.",
+    tags: ["JavaScript", "Chrome Extension"],
+    link: "https://github.com/Botkraker/form-pilot",
+    role: "Owner",
+    commits: 2,
+    year: "2026",
+    lang: "JavaScript",
+  },
+  {
     title: "Home Lab Server",
     track: "eng",
     kind: "Infrastructure",
@@ -469,7 +508,7 @@ export const projectIndex = [
     tags: ["React", "Vite", "Tailwind v4", "Motion", "Canvas"],
     link: "https://github.com/Botkraker/portfolio",
     role: "Owner",
-    commits: 23,
+    commits: 25,
     year: "2026",
     lang: "JavaScript",
   },
@@ -521,23 +560,23 @@ export const projectIndex = [
  * never presented as live.
  */
 export const commitLedger = {
-  asOf: "September 2026",
+  asOf: "December 2026",
   totals: [
-    { label: "Commits authored", value: 476 },
-    { label: "Repositories touched", value: 22 },
-    { label: "In others' repos", value: 8 },
-    { label: "Contributions, 12 mo", value: 335 },
+    { label: "Commits authored", value: 557 },
+    { label: "Repositories touched", value: 26 },
+    { label: "In others' repos", value: 10 },
+    { label: "Contributions, 12 mo", value: 444 },
   ],
   /** Top repositories by commits authored, for the ledger bars. */
   top: [
     { repo: "AxessBack", commits: 99, track: "eng", external: false },
     { repo: "ElKhadema", commits: 87, track: "eng", external: false },
+    { repo: "MarketPrediction", commits: 87, track: "ml", external: false },
     { repo: "pointeuse_C-", commits: 61, track: "eng", external: true },
     { repo: "gestabsence", commits: 28, track: "eng", external: false },
     { repo: "ElKhademaV2", commits: 26, track: "eng", external: true },
-    { repo: "MarketPrediction", commits: 24, track: "ml", external: false },
-    { repo: "portfolio", commits: 23, track: "eng", external: false },
-    { repo: "RoadScanCV", commits: 22, track: "ml", external: false },
+    { repo: "RoadScanCV", commits: 26, track: "ml", external: false },
+    { repo: "portfolio", commits: 25, track: "eng", external: false },
     { repo: "projet_pointeuse", commits: 15, track: "eng", external: true },
     { repo: "BI_Project", commits: 15, track: "bi", external: true },
     { repo: "ml_claims", commits: 14, track: "ml", external: true },
@@ -547,34 +586,34 @@ export const commitLedger = {
 };
 
 /**
- * A snapshot of the GitHub contribution calendar, taken 25 September 2026.
+ * A snapshot of the GitHub contribution calendar, taken 25 December 2026.
  * Rows are weekdays (Sunday first), columns are weeks; `levels` holds
  * GitHub's own 0–4 intensity and `counts` the exact per-day figure in
- * base 36. Baked rather than fetched — github.com sends no CORS header,
+ * base 62 (0-9, a-z, A-Z). Baked rather than fetched — github.com sends no CORS header,
  * so a browser cannot read this at runtime.
  */
 export const contributionCalendar = {
-  start: "2025-09-21",
-  end: "2026-09-25",
-  total: 335,
-  activeDays: 82,
+  start: "2025-12-21",
+  end: "2026-12-25",
+  total: 444,
+  activeDays: 88,
   levels: [
-    "01010110100100011000200000000000000000111001100000004",
-    "00000000100000001000100000001210000000011010100000011",
-    "00000001000000001000000000011010100000111021100000002",
-    "00000000000000100000000000011000000001111021000000011",
-    "00100000000000110000000000011000001000111001100000021",
-    "00000001000000102000000000001001000001101101000000010",
-    "00200000000000111000000000010000000000000000100000040",
+    "00210002000000000000000001110011000000040000001000000",
+    "00010001000000012100000000210101000000110100001000000",
+    "00010000000000210101000001210211000000030400000000000",
+    "02000000000000210000000011110320000000310400011000004",
+    "01100000000000110000020002110011000000321100000000001",
+    "02030000000000010010000012011010000000210100000000000",
+    "01110000000000200000000000000001000000424000110000000",
   ],
   counts: [
-    "0404041060010005100090000000000000000021400340000000o",
-    "00000000100000004000100000004910000000062020100000012",
-    "0000000200000000100000000005304020000015207410000000b",
-    "000000000000005000000000000530000000044410a5000000062",
-    "002000000000004100000000000230000050006330011000000b2",
-    "0000000100000050c000000000001002000002502101000000050",
-    "009000000000004440000000000600000000000000001000000m0",
+    "005100090000000000000000021400340000000I0000002000000",
+    "00040001000000049100000000620201000000140100003000000",
+    "000100000000005304020000015207410000000d0f00000000000",
+    "05000000000000530000000044410a50000000a20e0002300000i",
+    "04100000000000230000050006330011000000c51300000000003",
+    "050c0000000000010020000025021010000000610200000000000",
+    "04440000000000600000000000000001000000z7k000210000000",
   ],
 };
 
@@ -613,9 +652,9 @@ export const skillGroups = [
  */
 export const waysOfWorking = [
   {
-    title: "Ownership on a team",
+    title: "Ownership",
     proof:
-      "One of four on RoadScan, the road-damage project for the Ministère de l'Équipement, holding Work Package 1 end to end while it stays in step with the rest of the team.",
+      "Built RoadScan alone, from recording the streets to labelling the frames and training the models. On DroneVision, holds the leaf health part inside a team.",
   },
   {
     title: "Teaching",
@@ -630,7 +669,7 @@ export const waysOfWorking = [
   {
     title: "Technical writing",
     proof:
-      "Wrote the annotation guide the Road Map team labels against, so a dataset built by several pairs of hands stays consistent.",
+      "Wrote the RoadScan annotation guide and a README that gives the reason behind each data decision.",
   },
   {
     title: "Presenting",
@@ -640,7 +679,7 @@ export const waysOfWorking = [
   {
     title: "Resourcefulness",
     proof:
-      "The Tunindex sentiment pipeline runs on zero budget and entirely on local hardware, so every design choice has to earn its cost.",
+      "The Tunindex News project runs on zero budget and entirely on local hardware, so every design choice has to earn its cost.",
   },
 ];
 
