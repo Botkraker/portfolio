@@ -1,12 +1,12 @@
 /* A black hole that leads from one portfolio to the other. The same file runs on both sides:
    <script src="portal.js" data-to="address" data-label="words" data-side="office|classic" data-wait="words"></script>
-   Phones have only one side, so nothing is drawn there. */
+   Phones start on the classic side; ?hole tells the office that they chose to come. */
 (() => {
   const me = document.currentScript, { to, label, side, wait = '' } = me.dataset, hole = me.src && new URL('hole.webp', me.src).href, root = document.documentElement;
   const PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 500;
   const box = { get: (s, k) => { try { return window[s].getItem(k); } catch { return null; } }, set: (s, k, v) => { try { window[s].setItem(k, v); return true; } catch { return false; } }, cut: (s, k) => { try { window[s].removeItem(k); } catch { /* storage is blocked */ } } };
-  // the office's Motion switch counts on both sides; without it the system's own wish does
-  const calm = () => { const s = box.get('localStorage', 'office-motion'); return s ? s === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  // the office's Motion switch counts on both sides
+  const calm = () => box.get('localStorage', 'office-motion') === 'off', goal = to + (PHONE && side === 'classic' ? '?hole' : '');
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = x => (x = clamp(x), x * x * (3 - 2 * x)), mix = (a, b, t) => a + (b - a) * t;
 
   /* ---- the hole itself: light is followed step by step as it bends around the mass ---- */
@@ -49,7 +49,7 @@ void main(){
       const w = canvas.width, h = canvas.height; gl.viewport(0, 0, w, h); gl.uniform2f(U.size, w, h); gl.uniform2f(U.at, o.x, h - o.y); for (const [k, d] of [['px', 100], ['far', 20], ['time', 0], ['loop', 3], ['clear', 0], ['fade', 1], ['tilt', .3]]) gl.uniform1f(U[k], o[k] ?? d); gl.drawArrays(gl.TRIANGLES, 0, 3); return true; } };
   }
   window.blackHole = { engine }; // also used by the script that saves the small picture for the button
-  if (PHONE || !to || location.protocol === 'file:' || /portfolio=no3d/.test(location.search)) return box.cut('sessionStorage', 'portal');
+  if (!to || location.protocol === 'file:' || /portfolio=no3d/.test(location.search)) return box.cut('sessionStorage', 'portal');
 
   const el = (t, c) => { const e = document.createElement(t); e.className = c; return e; };
   const css = document.createElement('style'); css.textContent = `
@@ -67,6 +67,7 @@ void main(){
 .portal-office b { font: 700 14px/1.15 "Courier Prime", "Courier New", monospace; color: #221A15; background: #F3EAD6; padding: 6px 9px 4px; box-shadow: 0 3px 5px rgba(20,8,0,.45); }
 .portal-office:hover b { background: #FBF9F3; text-decoration: underline; text-underline-offset: 3px; }
 [data-mode=load] .portal { visibility: hidden; }
+@media (max-width: 820px) { .portal { right: 8px; } .portal-office { top: 92px; } .portal-classic.portal-small { opacity: 0; visibility: hidden; } }
 .portal-space { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2147483000; background: #000; }
 .portal-out { position: fixed; inset: 0; z-index: 2147483001; }
 .portal-out canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -110,12 +111,12 @@ void main(){
   /* ---- going in ---- */
   let space = null, eng = null, going = false;
   const warm = () => { if (space || calm()) return; space = el('canvas', 'portal-space'); space.setAttribute('aria-hidden', 'true'); eng = engine(space); };
-  const leave = () => { box.set('sessionStorage', 'portal', Date.now()); location.href = to; };
+  const leave = () => { box.set('sessionStorage', 'portal', Date.now()); location.href = goal; };
   function fall(a) {
     if (going) return; going = true;
     if (calm()) { const v = el('div', 'portal-out'); v.style.background = '#000'; root.append(v); v.animate([{ opacity: 0 }, { opacity: 1 }], 260).finished.then(leave); return; }
     warm(); if (!eng) return leave();
-    const b = a.querySelector('i').getBoundingClientRect(), x0 = b.left + b.width / 2, y0 = b.top + b.height / 2, W = innerWidth, H = innerHeight, k = Math.min(1, Math.sqrt(430000 / (W * H)));
+    const b = a.querySelector('i').getBoundingClientRect(), x0 = b.left + b.width / 2, y0 = b.top + b.height / 2, W = innerWidth, H = innerHeight, k = Math.min(1, Math.sqrt((PHONE ? 180000 : 430000) / (W * H)));
     space.width = Math.round(W * k); space.height = Math.round(H * k); root.style.setProperty('--px', x0 + 'px'); root.style.setProperty('--py', y0 + 'px');
     const MS = 2500; let t0 = 0, last = false;
     const paint = t => { // the hole grows while the page falls, then comes to the middle, then the camera goes in
@@ -127,7 +128,7 @@ void main(){
   }
   // the Back button can bring this page back as it was left
   addEventListener('pageshow', e => { if (e.persisted) { space?.remove(); document.querySelectorAll('.portal-out').forEach(x => x.remove()); space = eng = null; going = false; } });
-  const put = () => { const a = el('a', 'portal portal-' + side), i = document.createElement('i'), b = document.createElement('b'); a.href = to; b.textContent = label; a.append(i, b); a.addEventListener('pointerenter', warm); a.addEventListener('focus', warm);
+  const put = () => { const a = el('a', 'portal portal-' + side), i = document.createElement('i'), b = document.createElement('b'); a.href = goal; b.textContent = label; a.append(i, b); a.addEventListener('pointerenter', warm); a.addEventListener('focus', warm);
     a.addEventListener('click', e => { if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); fall(a); }); document.body.append(a);
     // while someone reads the classic page, the hole waits in the margin
     if (side === 'classic') { const fit = () => a.classList.toggle('portal-small', scrollY > innerHeight * .35); addEventListener('scroll', fit, { passive: true }); fit(); } };
